@@ -1,0 +1,53 @@
+{
+  "info": {
+    "name": "Event Booking API",
+    "description": "Starter requests for the JavaScript event booking backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "eventId", "value": "PASTE_EVENT_ID_HERE" },
+    { "key": "bookingId", "value": "PASTE_BOOKING_ID_HERE" },
+    { "key": "email", "value": "sam@example.com" }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/health" }
+    },
+    {
+      "name": "Events",
+      "item": [
+        { "name": "List upcoming events", "request": { "method": "GET", "url": "{{baseUrl}}/api/events" } },
+        { "name": "Search events", "request": { "method": "GET", "url": "{{baseUrl}}/api/events?search=music" } },
+        { "name": "Get one event", "request": { "method": "GET", "url": "{{baseUrl}}/api/events/{{eventId}}" } },
+        {
+          "name": "Create event",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"JavaScript Meetup\",\n  \"description\": \"An evening for JavaScript developers\",\n  \"date\": \"2030-05-20T18:00:00.000Z\",\n  \"location\": \"Community Hall\",\n  \"capacity\": 50,\n  \"price\": 10\n}" },
+            "url": "{{baseUrl}}/api/events"
+          }
+        },
+        { "name": "Delete event", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/events/{{eventId}}" } }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Book seats",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"eventId\": \"{{eventId}}\",\n  \"attendeeName\": \"Sam Example\",\n  \"attendeeEmail\": \"{{email}}\",\n  \"seats\": 2\n}" },
+            "url": "{{baseUrl}}/api/bookings"
+          }
+        },
+        { "name": "Find bookings by email", "request": { "method": "GET", "url": "{{baseUrl}}/api/bookings?email={{email}}" } },
+        { "name": "Cancel booking", "request": { "method": "PATCH", "url": "{{baseUrl}}/api/bookings/{{bookingId}}/cancel" } }
+      ]
+    }
+  ]
+}
